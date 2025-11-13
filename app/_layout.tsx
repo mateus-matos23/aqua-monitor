@@ -1,24 +1,60 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Tabs
+      screenOptions={{
+        tabBarStyle: {
+          position: "absolute",
+          bottom: 16,
+          left: 32,
+          right: 32,
+          borderRadius: 24,
+          height: 64,
+          backgroundColor: "#fff",
+          shadowColor: "#000",
+          shadowOpacity: 0.1,
+          shadowRadius: 8,
+          elevation: 8,
+        },
+        tabBarLabelStyle: {
+          fontSize: 14,
+          fontWeight: "bold",
+        },
+        tabBarActiveTintColor: "#007AFF",
+        tabBarInactiveTintColor: "#888",
+        tabBarShowLabel: true,
+        headerShown: false,
+      }}
+    >
+      <Tabs.Screen
+        name="nivel"
+        options={{
+          title: "Monitoramento",
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons name="monitor" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="tanques"
+        options={{
+          title: "Tanques",
+          tabBarIcon: ({ color, size }) => (
+            <MaterialIcons name="water" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="peixes"
+        options={{
+          title: "Peixes",
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons name="fish" size={size} color={color} />
+          ),
+        }}
+      />
+    </Tabs>
   );
 }
