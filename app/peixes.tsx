@@ -11,13 +11,13 @@ type Peixe = {
 
 export default function PeixesScreen() {
     const [peixes, setPeixes] = useState<Peixe[]>([]);
-    const [modalVisible, setModalVisible] = useState(false);
-    const [especie, setEspecie] = useState("");
-    const [tamanho, setTamanho] = useState("");
-    const [idade, setIdade] = useState("");
+    const [modalVisible, setModalVisible] = useState<boolean>(false);
+    const [especie, setEspecie] = useState<string>("");
+    const [tamanho, setTamanho] = useState<string>("");
+    const [idade, setIdade] = useState<string>("");
     const [editId, setEditId] = useState<string | null>(null);
     const [deleteId, setDeleteId] = useState<string | null>(null);
-    const [confirmDeleteVisible, setConfirmDeleteVisible] = useState(false);
+    const [confirmDeleteVisible, setConfirmDeleteVisible] = useState<boolean>(false);
 
     function openAddModal() {
         setEditId(null);
